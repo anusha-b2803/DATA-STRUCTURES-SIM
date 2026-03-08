@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive DSA Lab | Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Top Navigation Bar -->
+        <header class="top-nav">
+            <div class="logo">
+                <span class="icon">⚡</span>
+                <h1 id="algo-title-header">DSA visualizer</h1>
+            </div>
+            <div class="nav-controls">
+                <a href="index.html" class="btn-secondary"
+                    style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;"><i
+                        class="fas fa-home"></i>&nbsp; Back</a>
+                <div class="speed-control">
+                    <label for="speed-slider">Speed</label>
+                    <input type="range" id="speed-slider" min="1" max="10" value="5">
+                </div>
+                <button id="theme-toggle" class="btn-secondary" title="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="clear-btn" class="btn-secondary btn-danger-outline">Clear</button>
+                <button id="reset-btn" class="btn-secondary">Reset</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Left Control Panel -->
+            <aside class="left-panel">
+                <div class="panel-header">Controls</div>
+                <div id="algo-controls" class="panel-body">
+                    <!-- Dynamic control inputs based on selected algorithm -->
+                </div>
+            </aside>
+
+            <!-- Center Visualization Panel -->
+            <section class="viz-panel">
+                <div id="visualization-area">
+                    <svg id="main-svg">
+                        <defs>
+                            <pattern id="dot-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                                <circle cx="2" cy="2" r="1.5" fill="var(--border-color)" opacity="0.5" />
+                            </pattern>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#dot-grid)" />
+                    </svg>
+                </div>
+                <div class="playback-controls">
+                    <button id="prev-step" class="step-btn" title="Previous Step"><i
+                            class="fas fa-step-backward"></i></button>
+                    <button id="play-pause" class="play-btn" title="Play/Pause"><i class="fas fa-play"></i></button>
+                    <button id="next-step" class="step-btn" title="Next Step"><i
+                            class="fas fa-step-forward"></i></button>
+                </div>
+            </section>
+
+            <!-- Right Information Panel -->
+            <aside class="right-panel">
+                <div class="info-sections">
+                    <section class="info-card">
+                        <h3>Explanation</h3>
+                        <p id="algo-explanation">Loading explanation...</p>
+                    </section>
+                    <section class="info-card">
+                        <h3>Pseudocode</h3>
+                        <pre id="algo-pseudocode"><code>// Pseudocode loading...</code></pre>
+                    </section>
+                    <section class="info-complexity">
+                        <div class="complexity-item">
+                            <span class="label">Time:</span>
+                            <span id="time-complexity">-</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="label">Space:</span>
+                            <span id="space-complexity">-</span>
+                        </div>
+                    </section>
+                    <section class="current-step">
+                        <h3>Step Details</h3>
+                        <p id="step-description">Ready.</p>
+                    </section>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>

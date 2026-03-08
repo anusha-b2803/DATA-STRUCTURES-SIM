@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive DSA Lab | Explore Algorithms</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Landing Page Specific Overrides */
+        body {
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            min-height: 100vh;
+        }
+
+        .landing-header {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            background: linear-gradient(135deg, var(--bg-panel) 0%, var(--bg-main) 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .landing-header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .landing-header p {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .category-section {
+            padding: 3rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .category-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .algo-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .algo-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .algo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .algo-card:hover::before {
+            opacity: 1;
+        }
+
+        .algo-card h3 {
+            color: var(--text-main);
+            font-size: 1.25rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .algo-card p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .algo-card .icon-wrapper {
+            background: var(--bg-input);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-blue);
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top-nav"
+        style="position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-color);">
+        <div class="logo">
+            <span class="icon">⚡</span>
+            <h1>DSA Lab</h1>
+        </div>
+        <div class="nav-controls">
+            <button id="theme-toggle" class="btn-secondary" title="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="landing-header">
+        <h1>Interactive Data Structures & Algorithms</h1>
+        <p>Visually master core computer science concepts through real-time, interactive animations.</p>
+    </div>
+
+    <!-- Linear Structures -->
+    <section class="category-section">
+        <h2 class="category-title"><i class="fas fa-bars" style="color: var(--accent-blue)"></i> Linear Structures</h2>
+        <div class="cards-grid">
+            <a href="visualizer.html?algo=array" class="algo-card">
+                <h3>Array <div class="icon-wrapper"><i class="fas fa-th-list"></i></div>
+                </h3>
+                <p>Contiguous memory locations holding elements. Supports O(1) random access.</p>
+            </a>
+            <a href="visualizer.html?algo=linked-list" class="algo-card">
+                <h3>Linked List <div class="icon-wrapper"><i class="fas fa-link"></i></div>
+                </h3>
+                <p>Nodes containing data and pointers. Dynamic sizing with O(1) head insertion.</p>
+            </a>
+            <a href="visualizer.html?algo=stack" class="algo-card">
+                <h3>Stack <div class="icon-wrapper"><i class="fas fa-layer-group"></i></div>
+                </h3>
+                <p>LIFO (Last-In-First-Out) structure. Supports O(1) push, pop, and peek functions.</p>
+            </a>
+            <a href="visualizer.html?algo=queue" class="algo-card">
+                <h3>Queue <div class="icon-wrapper"><i class="fas fa-long-arrow-alt-right"></i></div>
+                </h3>
+                <p>FIFO (First-In-First-Out) structure. Features enqueue and dequeue operations.</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Algorithms & Applications -->
+    <section class="category-section">
+        <h2 class="category-title"><i class="fas fa-sort-amount-down" style="color: var(--accent-red)"></i> Sorting &
+            Searching</h2>
+        <div class="cards-grid">
+            <a href="visualizer.html?algo=binary-search" class="algo-card">
+                <h3>Binary Search <div class="icon-wrapper"><i class="fas fa-search"></i></div>
+                </h3>
+                <p>O(log n) search algorithm that halves the search space in a sorted array.</p>
+            </a>
+            <a href="visualizer.html?algo=bubble-sort" class="algo-card">
+                <h3>Bubble Sort <div class="icon-wrapper"><i class="fas fa-sort"></i></div>
+                </h3>
+                <p>Repeatedly swaps adjacent elements if they are in the wrong order.</p>
+            </a>
+            <a href="visualizer.html?algo=selection-sort" class="algo-card">
+                <h3>Selection Sort <div class="icon-wrapper"><i class="fas fa-hand-pointer"></i></div>
+                </h3>
+                <p>Finds the minimum element and places it at the beginning.</p>
+            </a>
+            <a href="visualizer.html?algo=insertion-sort" class="algo-card">
+                <h3>Insertion Sort <div class="icon-wrapper"><i class="fas fa-sign-in-alt"></i></div>
+                </h3>
+                <p>Builds the sorted array one item at a time by inserting elements.</p>
+            </a>
+            <a href="visualizer.html?algo=merge-sort" class="algo-card">
+                <h3>Merge Sort <div class="icon-wrapper"><i class="fas fa-code-branch"></i></div>
+                </h3>
+                <p>Divide and conquer O(n log n) recursive sorting algorithm.</p>
+            </a>
+            <a href="visualizer.html?algo=quick-sort" class="algo-card">
+                <h3>Quick Sort <div class="icon-wrapper"><i class="fas fa-bolt"></i></div>
+                </h3>
+                <p>Efficient divide and conquer algorithm leveraging a pivot partition.</p>
+            </a>
+            <a href="visualizer.html?algo=infix-postfix" class="algo-card">
+                <h3>Infix to Postfix/Prefix <div class="icon-wrapper"><i class="fas fa-exchange-alt"></i></div>
+                </h3>
+                <p>Shunting-yard algorithm for parsing mathematical expressions.</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Trees -->
+    <section class="category-section">
+        <h2 class="category-title"><i class="fas fa-tree" style="color: var(--accent-green)"></i> Trees</h2>
+        <div class="cards-grid">
+            <a href="visualizer.html?algo=bst" class="algo-card">
+                <h3>Binary Search Tree <div class="icon-wrapper"><i class="fas fa-sitemap"></i></div>
+                </h3>
+                <p>Hierarchical structure where left children are smaller, right are larger.</p>
+            </a>
+            <a href="visualizer.html?algo=avl-tree" class="algo-card">
+                <h3>AVL Tree <div class="icon-wrapper"><i class="fas fa-balance-scale"></i></div>
+                </h3>
+                <p>Strictly height-balanced BST utilizing LL, LR, RR, and RL rotations.</p>
+            </a>
+            <a href="visualizer.html?algo=red-black-tree" class="algo-card">
+                <h3>Red-Black Tree <div class="icon-wrapper"><i class="fas fa-palette"></i></div>
+                </h3>
+                <p>Self-balancing BST utilizing coloring rules and bounds to maintain height.</p>
+            </a>
+            <a href="visualizer.html?algo=trie" class="algo-card">
+                <h3>Trie <div class="icon-wrapper"><i class="fas fa-text-width"></i></div>
+                </h3>
+                <p>Prefix tree for strings. Excellent for dictionaries and autocomplete.</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Heaps & Hashing -->
+    <section class="category-section">
+        <h2 class="category-title"><i class="fas fa-database" style="color: var(--accent-yellow)"></i> Heaps & Hashing
+        </h2>
+        <div class="cards-grid">
+            <a href="visualizer.html?algo=min-max-heap" class="algo-card">
+                <h3>Min/Max Heap <div class="icon-wrapper"><i class="fas fa-sort-amount-up-alt"></i></div>
+                </h3>
+                <p>Complete binary trees featuring extreme value extraction using bubble-up/down.</p>
+            </a>
+            <a href="visualizer.html?algo=heap-sort" class="algo-card">
+                <h3>Heap Sort <div class="icon-wrapper"><i class="fas fa-sort-numeric-down"></i></div>
+                </h3>
+                <p>O(n log n) sorting by extracting from a heapified array.</p>
+            </a>
+            <a href="visualizer.html?algo=hashing" class="algo-card">
+                <h3>Hashing <div class="icon-wrapper"><i class="fas fa-hashtag"></i></div>
+                </h3>
+                <p>Demonstrates Chaining, Linear Probing, and Quadratic Probing.</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Graphs -->
+    <section class="category-section">
+        <h2 class="category-title"><i class="fas fa-project-diagram" style="color: var(--danger-color)"></i> Graphs</h2>
+        <div class="cards-grid">
+            <a href="visualizer.html?algo=bfs" class="algo-card">
+                <h3>BFS (Breadth-First) <div class="icon-wrapper"><i class="fas fa-water"></i></div>
+                </h3>
+                <p>Level-order graph traversal utilizing a Queue.</p>
+            </a>
+            <a href="visualizer.html?algo=dfs" class="algo-card">
+                <h3>DFS (Depth-First) <div class="icon-wrapper"><i class="fas fa-level-down-alt"></i></div>
+                </h3>
+                <p>Branch-deep graph traversal utilizing a Stack or Recursion.</p>
+            </a>
+            <a href="visualizer.html?algo=a-star" class="algo-card">
+                <h3>A* Search <div class="icon-wrapper"><i class="fas fa-star"></i></div>
+                </h3>
+                <p>Intelligent, heuristic-based shortest pathfinding algorithm.</p>
+            </a>
+            <a href="visualizer.html?algo=greedy" class="algo-card">
+                <h3>Greedy <div class="icon-wrapper"><i class="fas fa-coins"></i></div>
+                </h3>
+                <p>Makes locally optimal choices at each stage without backtracking.</p>
+            </a>
+            <a href="visualizer.html?algo=topological-sort" class="algo-card">
+                <h3>Topological Sort <div class="icon-wrapper"><i class="fas fa-list-ol"></i></div>
+                </h3>
+                <p>Orders Directed Acyclic Graphs (DAGs) using Kahn's algorithm or DFS.</p>
+            </a>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('dsa-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            const icon = document.querySelector('#theme-toggle i');
+            if (icon) icon.className = savedTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+
+            document.getElementById('theme-toggle').onclick = () => {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('dsa-theme', newTheme);
+                const i = document.querySelector('#theme-toggle i');
+                if (i) i.className = newTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+            };
+        });
+    </script>
+</body>
+
+</html>
